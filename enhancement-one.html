@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conrad King's ePortfolio'">
+    <title>Conrad King</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/portfolio" class="logo">Conrad King</a>
+
+            <ul class="nav-links">
+                <li><a href="/portfolio#self-assessment">Self-Assessment</a></li>
+                <li><a href="/portfolio#code-review">Code Review</a></li>
+                <li><a href="/portfolio#enhancements">Enhancements</a></li>
+                <li><a href="/portfolio#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="narrative" class="section">
+            <h2>HTTP Request Handler System</h2>
+            <p>
+            The final code for this enhancement can be found <a href="https://github.com/Reinboar/c_web_server/tree/b4fe889ecefcb21cb468026da0a77e9c1e039d07">here</a>.
+            <p>
+            <br>
+            <p>
+            The artifact I’ve selected for this first enhancement is a web server that I have written in my free time prior to this Capstone course. I wrote it in order to familiarize myself more with the C programming language while also creating a non-trivial end product. The initial state of this server is able to act as a simple document navigation web site, similar to the cutting-edge websites of the late 90s and early 2000s. It responds to simple GET requests while ignoring any features of the HTTP protocol that it does not explicitly support. Even accomplishing a simple foundation like this was quite a challenge. The C standard library does not provide an intuitive abstraction over its networking facilities and thus I had to come to grips very quickly with how network sockets operate and how to manage several of them at once. Achieving this, I have gained a greater understanding of low-level networking and the HTTP protocol itself.
+            </p>
+            <br>
+            <div class="center-section">
+                <img src="/old_system.png" alt="High-level flowchart view of how the web server used to process incoming requests">
+                <div class="img-desc">High-level flowchart view of how the original web server code processed incoming requests.</div>
+            </div>
+            <br>
+            <p>
+            The enhancement being submitted is a complete overhaul of how HTTP requests are accepted and processed by the web server. The original code always responds the same way to incoming requests; it reads the URL from the request and tries to respond with a document from a web directory that matches that name. The enhancement, however, takes a request and then feeds it to a chain of request handlers – each with their own name and behavior. These handlers are able to work in tandem with each other while still maintaining their own single responsibility, and can be configured at runtime by the server. This represents an incredible improvement in flexibility and extensibility for the web server, as adding new encapsulated functionality is much easier and intuitive than with the original artifact. By building this enhancement, I have learned how wise design choices can pay dividends in ease of development for the future of a codebase. This is especially true for my entire Capstone, as this first enhancement will be utilized by my following two enhancements in order to increase the complexity of the server. Additionally, I have also learned about creating high-level abstractions in low-level languages with this enhancement. Specifically, HTTP requests and responses are contained as their own data structures that can be created, passed around, and transformed in ways that are characteristic of higher level languages such as Java, Python, or Ruby. This has made the request handler code much more readable and easier to debug, as the code communicates its functionality and my intent concisely and without clutter.
+            </p>
+            <br>
+            <div class="center-section">
+                <img src="/request_handler_system.png" alt="High-level flowchart view of the new request handler system">
+                <div class="img-desc">High-level flowchart view of how requests are passed to individual request handlers in order to construct a single response.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Conrad King. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

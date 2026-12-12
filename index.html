@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conrad King's ePortfolio'">
+    <title>Conrad King</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/portfolio" class="logo">Conrad King</a>
+
+            <ul class="nav-links">
+                <li><a href="/portfolio#self-assessment">Self-Assessment</a></li>
+                <li><a href="/portfolio#code-review">Code Review</a></li>
+                <li><a href="/portfolio#enhancements">Enhancements</a></li>
+                <li><a href="/portfolio#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="subtitle">The one and only</p>
+                <h1>Hello, I'm Conrad King.</h1>
+                <p>
+                    I am a Computer Science student living in Tennessee and  currently attending Southern New Hampshire University.
+                </p>
+                <p>
+                  I love learning new programming languages and technologies. Some of my favorites include C, Ruby, and Javascript. I also have a deep interest in operating systems, most notably Linux and NetBSD, and network protocols.
+                </p>
+                <a href="#enhancements" class="button">View My Work</a>
+            </div>
+        </section>
+
+        <section id="self-assessment" class="section">
+            <h2>Self-Assessment</h2>
+            <div class="section-content">
+                <p>
+                Throughout my time at SNHU I’ve been exposed to a large variety of aspects of computer science. One of the most important lessons that I’ve learned while working towards my degree has been that being a software engineer is centered not just on writing code that works and runs efficiently, but also knowing how to identify the needs of your client and constructing a plan to meet those needs. My biggest takeaway overall has been that communication is central to the success of your software, regardless of who your client or intended audience is, and oftentimes can be more important than the code that you write with your own hands. During my CS-250 course, Software Development Lifecycle, I was given hands-on experience with industry techniques and tools for organizing projects, communicating with team members and stakeholders, and identifying the needs of the client. I learned how to create visual aids and documentation tailored to specific audiences in order to maintain a cohesive concept of a product among all involved parties. During my time in CS-360, Mobile Architect & Programming, I also learned how to create effective software and physical prototypes that aid in determining the quality of a product’s user experience. Overall, I consider these courses to be what has prepared me the most for working in a team on products of a non-trivial scale.
+                </p>
+                <br>
+                <p>
+                During the development of my Capstone project, I was given the opportunity to display my accumulated knowledge in pursuit of the required outcomes of my degree program. The first enhancement of my Capstone is a request handler system that makes extending the web server’s functionality much easier while maintaining the encapsulation of each extension to the program. This enhancement demonstrates my skill with software engineering and design, as it entailed rewriting a vast majority of how the web server functioned. I chose the design carefully because it determined how all future enhancements were to be structured and the extent of their functionality.
+                </p>
+                <br>
+
+                <p>
+                The second enhancement that I built is a template document renderer. In order for the renderer to operate on documents properly, it needed to be structured as a request handler and integrate itself dynamically with the system built in the first enhancement. This enhancement represents my skill with utilizing and implementing data structures and algorithms. I was required to write my own hash table implementation in order to store named values to be inserted into documents on-the-fly. I was also required to write a recursive algorithm that is capable of rendering templates of an arbitrary size containing an arbitrary amount of template values, efficiently regarding both processing time and memory.
+                </p>
+                <br>
+
+                <p>
+                The third enhancement is an access control system capable of determining if a user is authorized to access restricted pages on the web server. To accomplish this, I created my own database schemas and tables to be queried to determine whether a URL can be accessed based on the credentials sent by the client. Additionally, sensitive user credentials on the database are stored along with a salt value and then hashed in order to make retrieval infeasible in the event of data exposure. This enhancement allowed me to demonstrate my skill with both the creation and integration of a database in an existing codebase as well as with security best practices.
+                </p>
+            </div>
+        </section>
+
+        <section id="code-review" class="section">
+            <h2>Code Review</h2>
+            <p class="section-description">
+            The following is a video where I describe the overall purpose of the artifact, its current functionality, its target functionality, and how I plan to accomplish that.
+            </p>
+            <div class="center-section">
+           <iframe src="https://www.youtube.com/embed/9jPUG_WLjqM?si=C93Ev-kFcDx2b2Lf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope;" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+           </div>
+        </section>
+
+        <section id="enhancements" class="section">
+            <h2>Enhancements</h2>
+            <p class="section-description">
+              This is a list of enhancements that I built to demonstrate my proficiencies during my Capstone. These enhancements were built on top of my personal implementation of a web server that complies with a narrow subset of the HTTP/1.1 protocol.
+            </p>
+            <p class="section-description">
+              The original code for that server can be found <a href="https://github.com/Reinboar/c_web_server/tree/dabf6d6e30092e2fc9415a7c148a1594dbc3a63d">here</a>.
+            </p>
+
+            <div class="card-container">
+
+                <article class="card project-card">
+                    <span class="tag">Software Design and Engineering</span>
+                    <h3>HTTP Request Handler System</h3>
+                    <p>
+                      An extensible and intuitive system for processing requests and building responses that allows for complex behavior and routing, while also allowing individual request handlers to remain entirely encapsulated.
+                    </p>
+                    <a href="/enhancement-one">View Enhancement &rarr;</a>
+                </article>
+
+                <article class="card project-card">
+                    <span class="tag">Algorithms and Data Structures</span>
+                    <h3>Template Rendering Engine</h3>
+                    <p>
+                      A request handler for rendering document templates with arbitrary values and other documents, allowing for dynamic content and reduced redundancy.
+                    </p>
+                    <a href="/enhancement-two">View Enhancement &rarr;</a>
+                </article>
+
+                <article class="card project-card">
+                    <span class="tag">Databases</span>
+                    <h3>Access Control System</h3>
+                    <p>
+                      A request handler that authenticates users, allowing them to access restricted pages when credentials are successfully validated via a SQLite database.
+                    </p>
+                    <a href="/enhancement-three">View Enhancement &rarr;</a>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <h2>Contact</h2>
+            <p>
+                Thank you for visiting my ePortfolio.
+                Feel free to reach out using the link below.
+            </p>
+            <a href="mailto:reinboarang@gmail.com" class="button">
+                Contact Me
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Conrad King. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

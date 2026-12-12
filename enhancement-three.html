@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conrad King's ePortfolio'">
+    <title>Conrad King</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/portfolio" class="logo">Conrad King</a>
+
+            <ul class="nav-links">
+                <li><a href="/portfolio#self-assessment">Self-Assessment</a></li>
+                <li><a href="/portfolio#code-review">Code Review</a></li>
+                <li><a href="/portfolio#enhancements">Enhancements</a></li>
+                <li><a href="/portfolio#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="narrative" class="section">
+            <h2>Access Control System</h2>
+            <p>
+            The final code for this enhancement can be found <a href="https://github.com/Reinboar/c_web_server/tree/36431631481e8d2ce1117dc88e6cf0caf46f8927">here</a>.
+            <p>
+            <br>
+            This web server implements a narrow subset of the HTTP 1.1 protocol, but has support for complex server-side operations. During the first enhancement, I added an intuitive and extensible request handler system that makes it easy to chain together operations and filters together in order to respond to requests in a robust and versatile way. For the second enhancement, I implemented a template rendering engine for use on HTML documents. The syntax is simple, but it allows for complex and dynamic presentations of information from the server to the user. For this enhancement, I have implemented an access control system that utilizes a SQLite database to store a table of users and their securely stored credentials, and a table of password restricted URLs that require authentication in order to access. Storing this information in a database allows for easy retrieval and configuration at run-time without disrupting the web server’s functionality.
+            </p>
+            <br>
+            <div class="center-section">
+                <img src="/db_tables.png">
+                <div class="img-desc">The SQLite tables created to query restricted URLs and user credentials.</div>
+            </div>
+            <br>
+            <p>
+            Database interoperability is a natural feature to add to a web server that is intended to be more than a simple document server. They can be used to store user credentials, account settings, blog posts, meta-information, and all other sorts of arbitrary information. The database schemas that I have written for this enhancement demonstrate not only my ability to effectively utilize a database in the context of a website, but also my ability to securely store user credentials using best security practices. Specifically, the user credentials that are stored on my web server’s database include a salt value that is concatenated with the user’s password before being hashed. The resulting hash is then stored in the user database instead of the user’s password. This makes it infeasible for a bad actor that has access to the database to determine the passwords of any of the website’s users, while still allowing the server to determine the validity of any credentials given to it.
+            </p>
+            <br>
+            <div class="center-section">
+                <img src="/access_control.png">
+                <div class="img-desc">High-level flowchart view of how requests are authorized based on user credentials and page restrictions.</div>
+            </div>
+            <br>
+            <p>
+            This enhancement was the first one to include third-party libraries to aid its implementation, as the first two were completely written from scratch. This was necessary for two main functions: accessing and manipulating an SQLite database, and calculating SHA-1 hash values. Before this enhancement, I had never used third-party libraries in a C codebase before. I quickly learned how to reference the appropriate interfaces and functions using each library’s respective manual pages and websites in order to determine the intended order of operations and which fail states to check for. Although the vast majority of this artifact was written by myself, integrating these libraries provided a very good opportunity to write code meant to cooperate with other codebases.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Conrad King. All rights reserved.</p>
+    </footer>
+</body>
+</html>

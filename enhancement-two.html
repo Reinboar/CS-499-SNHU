@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conrad King's ePortfolio'">
+    <title>Conrad King</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="/portfolio" class="logo">Conrad King</a>
+
+            <ul class="nav-links">
+                <li><a href="/portfolio#self-assessment">Self-Assessment</a></li>
+                <li><a href="/portfolio#code-review">Code Review</a></li>
+                <li><a href="/portfolio#enhancements">Enhancements</a></li>
+                <li><a href="/portfolio#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="narrative" class="section">
+            <h2>Template Rendering Engine</h2>
+            <p>
+            The final code for this enhancement can be found <a href="https://github.com/Reinboar/c_web_server/tree/a7a9b90627cda7ecaf0f4c37701d38034e7c3eb5">here</a>.
+            <p>
+            <br>
+            <p>The artifact in this enhancement is the same as the first enhancement, a web server written in C during my free time. The reason I decided to begin this project was to join two of my specific interests within computer science: web development and low-level programming. This enhancement integrates a template rendering system within the original code, by way of the request handler system that was implemented in the previous enhancement. This system allows for documents to embed other documents and values within themselves to be rendered on the fly when a client requests them. This allows for more complex behavior and features to be added to the web server, such as dynamic pages and interfaces that provide feedback to the user. It also eases the tedium of creating several similar but slightly different web pages by encapsulating repeated document structures into their own templates.
+            </p>
+            <br>
+            <p>
+            This particular enhancement presented a decent challenge to me. It wasn’t enough to just search and replace text in a document in order to allow for proper templating, there also needed to be a structure that could hold arbitrary values and a way to reference those values within documents. For this, I opted to use a hash table due to its near constant access time. Time efficiency is very important for this system since templates are rendered at run-time as clients request them, taking a significant amount of time to reference values and then insert them into documents was not an option. Unfortunately, C’s standard library does not provide a hash table implementation and so I needed to create my own in order to begin work on the template engine. My implementation of this hash table demonstrates my ability to take a well-known data structure, such as a hash table, and custom tailor it to a specific application. In this case, the hash table only allows for string keys and string values, doing away with the need to deal with values of arbitrary types. This made the final implementation faster since there was no need for run-time type checking of keys in order to determine how to calculate its hash value. This also greatly reduced the necessary complexity of the implementation, making it much easier to read its code and to extend in the future if necessary.
+            </p>
+            <br>
+            <div class="center-section">
+                <img src="/hash_table.png" alt="Internal structure of my hash table implementation">
+                <div class="img-desc">Internal structure of the hash table implementation.</div>
+            </div>
+            <br>
+            <p>
+            The final component of this enhancement was, of course, the template renderer. The string manipulation facilities provided by C’s standard libraries are fairly limited, so it was once again necessary to write my own. I needed to write code that would parse documents for template syntax, extract value names from that syntax, reference its associated value in a hash table, and then reconstruct the document by replacing each instance of template syntax with its corresponding value. This required me to very carefully calculate the memory needed to be allocated for the final rendered document before being able to actually render it. I opted to write this portion of code recursively as I believe this decreased the number of moving parts that needed to be kept track of. Most importantly, I didn’t need to recalculate an iterator variable after successfully inserting a template value into a document. Although I know that a recursive solution occupies more stack space than an iterative solution would, the simplicity of the recursive solution more than justifies this extra space considering that a realistic template document will never possess enough template values to cause a stack overflow. Overall, this portion of the enhancement demonstrates my ability to weigh the costs of different algorithmic solutions and implement the one that best suits the application at hand.
+            </p>
+            <br>
+            <div class="center-section">
+            <img src="/template_engine.png" alt="High-level flowchart view of how the template rendering engine operates">
+            <div class="img-desc">High-level flowchart view of how template documents are rendered.</div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Conrad King. All rights reserved.</p>
+    </footer>
+</body>
+</html>
